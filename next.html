@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>NX Dashboard • BUBT</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    :root{
+      --bubt-navy:#292D3E;
+      --bubt-accent:#C46735;
+      --bg:#f6f7fb;
+      --text:#1f2937;
+      --muted:#6b7280;
+      --card:#ffffff;
+      --radius:14px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);}
+    header{
+      background:linear-gradient(90deg,var(--bubt-navy),var(--bubt-accent));
+      color:#fff;padding:12px 16px;display:flex;align-items:center;gap:14px;
+      position:sticky;top:0;z-index:10;
+    }
+    header img{height:40px;width:auto}
+    header h1{margin:0;font-size:1.15rem;font-weight:600;letter-spacing:.2px}
+    .wrap{max-width:1000px;margin:24px auto;padding:0 16px}
+    .tabs{background:var(--card);border-radius:var(--radius);box-shadow:0 8px 22px rgba(0,0,0,.08)}
+    .tab-list{display:flex;flex-wrap:wrap;border-bottom:1px solid #e5e7eb}
+    .tab-list button{
+      appearance:none;background:none;border:0;padding:14px 16px;cursor:pointer;
+      font-weight:600;color:var(--muted);position:relative;
+    }
+    .tab-list button.active{color:#111827}
+    .tab-list button.active::after{
+      content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--bubt-accent);
+    }
+    .tab-panel{display:none;padding:18px}
+    .tab-panel.active{display:block}
+    .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+    .card{background:var(--card);border-radius:var(--radius);padding:18px;box-shadow:0 8px 22px rgba(0,0,0,.06)}
+    .card h3{margin:0 0 8px}
+    p{margin:8px 0 0}
+    .btn{display:inline-block;text-decoration:none;padding:10px 14px;border-radius:10px;border:1px solid var(--bubt-navy)}
+    .btn.primary{background:var(--bubt-navy);color:#fff;border-color:var(--bubt-navy)}
+    .btn.ghost{background:#fff;color:var(--bubt-navy)}
+    .hint{font-size:.9rem;color:var(--muted)}
+    .divider{height:1px;background:#e5e7eb;margin:12px 0}
+    .id-frame{display:flex;justify-content:center;align-items:center;background:#f3f4f6;border:1px dashed #d1d5db;border-radius:12px;padding:12px}
+    .id-frame img{max-width:100%;height:auto;border-radius:10px}
+    footer{color:var(--muted);text-align:center;margin:24px 0 36px}
+    @media (max-width:480px){
+      body{transform:none!important;width:100%!important}
+      header h1{font-size:1rem}
+    }
+
+    /* scaling container */
+    #scaleRoot{transform-origin:top left;}
+    @media (pointer:fine) and (min-width:1024px){
+      #scaleRoot{transform:scale(2);width:50%;}
+    }
+    @media (pointer:coarse),(max-width:1023.98px){
+      #scaleRoot{transform:none;width:100%;}
+    }
+  </style>
+</head>
+
+<body>
+<div id="scaleRoot">
+  <!-- Top bar -->
+  <header>
+    <img src="bubt_logo.png" alt="BUBT Logo">
+    <h1>NX-BUBT • Student Dashboard</h1>
+    <div style="margin-left:auto">
+      <a class="btn ghost" href="index.html" title="Logout">Logout</a>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="tabs" id="tabs">
+      <!-- Tab list -->
+      <div class="tab-list" role="tablist">
+        <button role="tab" aria-selected="true" aria-controls="panel-results" id="tab-results" class="active">Results</button>
+        <button role="tab" aria-selected="false" aria-controls="panel-id" id="tab-id">University ID</button>
+        <button role="tab" aria-selected="false" aria-controls="panel-cert" id="tab-cert">Certificates & Transcript</button>
+      </div>
+
+      <!-- Results -->
+      <section class="tab-panel active" id="panel-results" role="tabpanel" aria-labelledby="tab-results">
+        <div class="grid">
+          <div class="card">
+            <h3>Your Results</h3>
+            <p class="hint">View your semester-wise results and performance summary.</p>
+            <div class="divider"></div>
+            <a class="btn primary" href="#" id="openResults">Open Results</a>
+          </div>
+          <div class="card">
+            <h3>Result Archive</h3>
+            <p class="hint">Access earlier terms when available.</p>
+            <div class="divider"></div>
+            <a class="btn" href="#" id="openArchive">Open Archive</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- University ID -->
+      <section class="tab-panel" id="panel-id" role="tabpanel" aria-labelledby="tab-id">
+        <div class="card">
+          <h3>University ID</h3>
+          <p class="hint">Place a JPEG named <b>university_id.jpg</b> in the same folder as this page.</p>
+          <div class="divider"></div>
+          <div class="id-frame">
+            <img src="university_id.jpg" alt="Student University ID">
+          </div>
+        </div>
+      </section>
+
+      <!-- Certificates -->
+      <section class="tab-panel" id="panel-cert" role="tabpanel" aria-labelledby="tab-cert">
+        <div class="grid">
+          <div class="card">
+            <h3>Academic Certificate</h3>
+            <p class="hint">Upload <b>academic_certificate.pdf</b> here.</p>
+            <div class="divider"></div>
+            <a class="btn primary" href="academic_certificate.pdf" target="_blank" rel="noopener">View / Download</a>
+          </div>
+          <div class="card">
+            <h3>Academic Transcript</h3>
+            <p class="hint">Upload <b>academic_transcript.pdf</b> here.</p>
+            <div class="divider"></div>
+            <a class="btn primary" href="academic_transcript.pdf" target="_blank" rel="noopener">View / Download</a>
+          </div>
+        </div>
+      </section>
+    </div>
+    <footer>NX-BUBT • A New Nexus of Excellence</footer>
+  </div>
+</div>
+
+<script>
+  // Simple tab switching
+  (function(){
+    const tabs=document.querySelectorAll('[role="tab"]');
+    const panels=document.querySelectorAll('[role="tabpanel"]');
+    function activate(tab){
+      tabs.forEach(t=>{
+        t.classList.toggle('active',t===tab);
+        t.setAttribute('aria-selected',t===tab?'true':'false');
+      });
+      panels.forEach(p=>{
+        p.classList.toggle('active',p.id===tab.getAttribute('aria-controls'));
+      });
+    }
+    tabs.forEach(tab=>{
+      tab.addEventListener('click',()=>activate(tab));
+      tab.addEventListener('keydown',e=>{
+        if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+          e.preventDefault();
+          const i=[...tabs].indexOf(tab);
+          const n=e.key==='ArrowRight'?(i+1)%tabs.length:(i-1+tabs.length)%tabs.length;
+          tabs[n].focus();activate(tabs[n]);
+        }
+      });
+    });
+    document.getElementById('openResults')?.addEventListener('click',e=>{
+      e.preventDefault();alert('Results page coming soon.');});
+    document.getElementById('openArchive')?.addEventListener('click',e=>{
+      e.preventDefault();alert('Archive view coming soon.');});
+  })();
+</script>
+</body>
+</html>

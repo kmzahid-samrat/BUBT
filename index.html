@@ -1,0 +1,166 @@
+<!DOCTYPE HTML>
+<html>
+
+<head>
+    <title>BUBT ANNEX</title>
+    <link rel="shortcut icon" href="global_file/gazo/rf_sis.png" type="image/x-icon" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="description" content="BUBT-ANNEX known as NX-BUBT is A New Nexus of Excellence. It's an online platform for  Students, Teachers and Stuffs which provides them various academic and administrative information in single a place.">
+    <!--STYLE PAGE: Login Page Door Animation-->
+    <link type="text/css" href="global_file/stylesheet/style_main.css" rel="stylesheet" />
+    <!--STYLE PAGE: Global Humburger Collapsable Menu-->
+    <link type="text/css" href="global_file/stylesheet/global_menu.css" rel="stylesheet" />
+    <!--STYLE PAGE: 
+                1. registration_form_content.php 
+                2. forgetpwd_form_content.php
+                3. chng_pwds_content.php -->
+    <link type="text/css" href="global_file/stylesheet/style_misc.css" rel="stylesheet" />
+    <!--JAVASCRIPT PAGE: Common Jquery Page -->
+    <script type='text/javascript' src='global_file/script/jquery.js'></script>
+    <!--JAVASCRIPT PAGE: Login Page Door Animation-->
+    <script type='text/javascript' src='global_file/script/easing.js'></script>
+    <script type='text/javascript' src='global_file/script/door_animation.js'></script>
+    <!--JAVASCRIPT PAGE: JS Form Validation Main Function for
+                1. registration_form_content.php 
+                2. forgetpwd_form_content.php
+                3. chng_pwds_content.php 
+                4. index.php -->
+    <script type="text/javascript" src="global_file/script/validators.js"></script>
+    <!--JAVASCRIPT PAGE: Text Hints Message for
+                1. forgetpwd_form_content.php-->
+    <script type="text/javascript" src="global_file/script/forgetpwd_hints.js"></script>
+
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-983949330"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+
+        function gtag() {
+            dataLayer.push(arguments);
+        }
+        gtag('js', new Date());
+
+        gtag('config', 'AW-983949330');
+    </script>
+
+
+</head>
+
+<body>
+    <!-- Google Tag Manager (noscript) -->
+
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KXJ9KFB"
+
+     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+    <!-- End Google Tag Manager (noscript) -->
+
+<div id="globalMenu">
+  <ul>
+    <li>
+      <a alt="BUBT" href="http://bubt.edu.bd/" target="_blank">
+        <img width="50%" src="global_file/gazo/bubt_logo.png" />
+      </a>
+    </li>
+
+    <!-- New registration -->
+    <li>
+      <a alt="NX REGISTER" href="https://annex.bubt.edu.bd/?daikonPage=51b78d5e14c19c63edbb0" target="_blank">
+        <img width="55%" src="global_file/gazo/regstr_icon.png" />
+      </a>
+    </li>
+
+    <!-- About -->
+    <li>
+      <a alt="NX ABOUT" href="https://annex.bubt.edu.bd/?daikonPage=62b38fac0c40012de8b0e" target="_blank">
+        <img width="55%" src="global_file/gazo/nx_about.png" />
+      </a>
+    </li>
+
+    <!-- Beta (alert instead of link) -->
+    <li>
+      <a alt="Beta NX" href="javascript:void(0);" onclick="alert('🔧 The Beta version is currently under development.\nPlease check back soon for updates!');">
+        <img width="55%" src="global_file/gazo/betanx_logo.png" />
+      </a>
+    </li>
+  </ul>
+</div>
+    <!-- The Humburgar Menu Design [Temporarily Unavailable] -->
+    <!--<div class="message bb" id="menuToggle">
+	<input type="checkbox" />
+	<span></span>
+	<span></span>
+	<span></span>
+	<ul id="menu">
+		<li>
+			<a alt="BUBT" href="http://bubt.edu.bd/" target="_blank"><img width="50%" src="global_file/gazo/bubt_logo.png" /> </a>
+		</li>
+		<li>
+			<a alt="NX REGISTER" href="?daikonPage=newRegForm" target="_blank">
+			<img width="55%" src="global_file/gazo/regstr_icon.png" />
+			</a>
+		</li>
+		<li>
+			<a alt="VALIDITY CHECK" href="?daikonPage=valiDityChk">
+			<img width="65%" src="global_file/gazo/validchk_icon.png" />
+			</a>
+		</li>
+	</ul>
+</div>-->
+    <p align="right">
+    </p>
+
+    <div class="curtain">
+        <div class="curtain__wrapper">
+
+            <input type="checkbox" id="viewScreen" value="1">
+
+            <div class="curtain__panel curtain__panel--left">
+            </div>
+            <div class="curtain__content">
+                <form id="login_name" action="global_file/action/login_action.php" method="post" enctype="multipart/form-data" name="login_form">
+                    <input type="text" name="username" class="" id="UserName" value="" placeholder="Enter your ID">
+                    <br />
+                    <input type="password" name="password" class="" id="PasWord" placeholder="Enter your password">
+                    <br />
+                    <a id="forget_pass" href="?daikonPage=d808b8bde944a42985023" target="_blank"> 
+				<img src="global_file/gazo/frgtpwd_icon.png" width="45%" />
+			</a>
+                    <button id="logIn_button" name="admiNlogin" type="submit" value="d93dfb33d406e17c21b5a1c06381180f" onclick="return validatePassword()">Login</button>
+                </form>
+            </div>
+            <div class="curtain__panel curtain__panel--right">
+            </div>
+        </div>
+    </div>
+    <script type="text/javascript" src='global_file/script/loginform_validation.js'></script>
+
+<script>
+  (function () {
+    const form = document.getElementById('login_name');
+    const user = document.getElementById('UserName');
+    const pw   = document.getElementById('PasWord');
+
+    form.addEventListener('submit', function (e) {
+      // Always stop the default post first
+      e.preventDefault();
+
+      const username = (user.value || '').trim();
+      const password = (pw.value || '').trim();
+
+      // Only allow this one combination
+      if (username === '10112107058' && password === '301193') {
+        // Go to the next page
+        window.location.href = 'next.html';
+      } else {
+        alert('Invalid ID or password.');
+        return false;
+      }
+    }, false);
+  })();
+</script>
+
+</body>
+
+</html>
